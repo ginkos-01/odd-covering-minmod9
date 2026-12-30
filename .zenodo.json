@@ -1,0 +1,31 @@
+{
+  "title": "Forced Moduli, Mass-Conservation Discounting, Sharp Dichotomies (21 and {11,13}), Unconditional Divisibility, and New Upper Bounds for Odd Distinct Covering Systems with Minimum Modulus 9",
+  "upload_type": "software",
+  "description": "Unconditional forced-moduli theorems (15 in D, 11 in D or 27 in D), sharp dichotomies at 21 and {11,13}, unconditional divisibility bounds (3465 | lcm(D) or 12285 | lcm(D) or 35102025 | lcm(D)), and a new global upper bound of 1.065988 for finite odd distinct covering systems of Z with minimum modulus 9 (Erdos-Selfridge conjecture, Erdos #7), powered by an unconditionally sound mass-conservation discount factor max(0, 1 - V_{t+1}(1)). Backed by Lean 4 v4.37.1 / Mathlib4 formal proofs (116/116 standard-axiom declarations, zero sorry/admit/native_decide), 35 exact zero-float certificates, and four independent zero-float verification engines including a zero-Mathlib compiled Lean 4 native executable (lake exe verify_cert, diff == 0). Code, Lean 4 proofs, and certificates are licensed under MIT; the 9-page manuscript (paper/paper_minmod9.pdf) is licensed under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Kwok, Chun",
+      "affiliation": "Independent Researcher, Hong Kong"
+    }
+  ],
+  "keywords": [
+    "covering systems",
+    "Erdos-Selfridge conjecture",
+    "Erdos problem 7",
+    "odd distinct covering systems",
+    "Lean 4",
+    "formal verification",
+    "verified certificates",
+    "discrete convex order",
+    "number theory"
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ginkos-01/odd-covering-minmod9",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

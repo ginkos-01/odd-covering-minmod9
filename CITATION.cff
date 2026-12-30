@@ -3,14 +3,15 @@ message: "If you use this software, Lean 4 formalization, certificates, or prepr
 title: "Forced Moduli, Mass-Conservation Discounting, Sharp Dichotomies (21 and {11,13}), Unconditional Divisibility, and New Upper Bounds for Odd Distinct Covering Systems with Minimum Modulus 9"
 type: software
 authors:
-  - family-names: "KWOK"
+  - family-names: "Kwok"
     given-names: "Chun"
     alias: "Ginkos"
-version: "2.1"
+    affiliation: "Independent Researcher, Hong Kong"
+version: "2.1.1"
 date-released: "2026-12-30"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
+repository-code: "https://github.com/ginkos-01/odd-covering-minmod9"
+url: "https://github.com/ginkos-01/odd-covering-minmod9"
 keywords:
   - covering systems
   - Erdos-Selfridge conjecture

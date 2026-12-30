@@ -1,5 +1,7 @@
 # Odd Distinct Covering Systems with Minimum Modulus 9 — Audit & Release Package (`v2.1`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25802803.svg)](https://doi.org/10.5281/zenodo.25802803)
+
 **Author:** KWOK Chun (郭鎮, Ginkos)
 
 This self-contained, offline-reproducible archive packages the `v2.1` theorems (powered by the unconditionally sound **mass-conservation discount factor** $\max(0, 1 - V_{t+1}(1))$), formal Lean 4 soundness proofs (**116/116 standard-axiom declarations**), **35** zero-float outward-rounded certificates, **four independent exact zero-float verification engines** (including a zero-Mathlib compiled Lean 4 native executable `lake exe verify_cert` calling the exact shared integer primitives proved sound in Lean 4!), and the compiled 9-page publication-grade PDF preprint for finite odd distinct covering systems of $\mathbb{Z}$ with $\min \mathcal{D} = 9$ (Erdős–Selfridge conjecture, Erdős #7).

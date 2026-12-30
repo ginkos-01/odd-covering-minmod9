@@ -9,6 +9,7 @@ authors:
     affiliation: "Independent Researcher, Hong Kong"
 version: "2.1.1"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25802803"
 license: MIT
 repository-code: "https://github.com/ginkos-01/odd-covering-minmod9"
 url: "https://github.com/ginkos-01/odd-covering-minmod9"

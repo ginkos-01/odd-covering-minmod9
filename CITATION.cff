@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, certificates, or preprint, please cite it as below."
+title: "Forced Moduli, Mass-Conservation Discounting, Sharp Dichotomies (21 and {11,13}), Unconditional Divisibility, and New Upper Bounds for Odd Distinct Covering Systems with Minimum Modulus 9"
+type: software
+authors:
+  - family-names: "KWOK"
+    given-names: "Chun"
+    alias: "Ginkos"
+version: "2.1"
+date-released: "2026-12-30"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - covering systems
+  - Erdos-Selfridge conjecture
+  - Erdos problem 7
+  - odd distinct covering systems
+  - Lean 4
+  - verified certificates
+  - discrete convex order
+abstract: >-
+  Unconditional forced-moduli theorems, sharp dichotomies at 21 and {11,13},
+  unconditional divisibility bounds (3465 | lcm(D) or 12285 | lcm(D) or 35102025 | lcm(D)),
+  and a new global upper bound of 1.065988 for finite odd distinct covering systems of Z
+  with minimum modulus 9, using an unconditionally sound mass-conservation discount factor
+  max(0, 1 - V_{t+1}(1)). Backed by Lean 4 v4.37.1 formal proofs (116/116 standard-axiom
+  declarations) and 35 exact zero-float certificates verified across four independent engines
+  including a compiled Lean 4 native executable (lake exe verify_cert) calling the formally
+  proved fixed-point primitives directly (diff == 0).

@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\code}[1]{{\begingroup\def\_{\textunderscore\allowbreak}\texttt{#1}\endgroup}}
+
+\title{Forced Moduli, Mass-Conservation Discounting, Sharp Dichotomies ($21$ and $\{11,13\}$),\\ Unconditional Divisibility, and New Upper Bounds\\ for Odd Distinct Covering Systems with Minimum Modulus $9$}
+% Author: KWOK Chun (郭鎮, Ginkos)
+\author{KWOK Chun (Ginkos)}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite covering system of $\Z$ is a collection of residue classes $\{a_d \pmod d : d \in \mathcal{D}\}$ whose union is $\Z$. The Erd\H{o}s--Selfridge conjecture asserts that no finite covering system has all moduli $d \in \mathcal{D}$ distinct odd integers greater than $1$. Assuming such a system exists with minimum modulus $\min \mathcal{D} = 9$, we develop an unconditionally sound, convex-grid backward induction framework combining soft-twisted BBMST distortion bounds, Xiang $\theta$-splitting, a partition-free discrete convex-order theorem, a 2D product-measure weighted-indicator Stage-$7$ bound (via Abel summation), an elementary Rosser--Bernoulli tail estimate, and---newly in version~$2.0$---an exact \emph{mass-conservation discount factor} $\max(0, 1 - V_{t+1}(1))$ that remains sound under arbitrary anti-correlation between current fiber loss and future multiplicity. We prove:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Unconditional forced moduli ($15 \in \mathcal{D}$, $21 \lor 27$, $21 \lor 35$, and $11 \lor 27$):} {\sloppy If $\min \mathcal{D} = 9$, then $15 \in \mathcal{D}$ (\code{T1\_15out}, $100\text{k}$: $988{,}737{,}916{,}404/10^{12}$), $21 \in \mathcal{D} \lor 27 \in \mathcal{D}$ (\code{T2a\_81o}, \code{T2b\_r1}/\code{r3}, $100\text{k}$), $21 \in \mathcal{D} \lor 35 \in \mathcal{D}$ (\code{T\_21\_35}, $100\text{k}$: $990{,}941{,}862{,}786/10^{12}$, forcing $315 \mid \lcm(\mathcal{D})$), and \emph{unconditionally} \textbf{$11 \in \mathcal{D} \lor 27 \in \mathcal{D}$} (\code{T\_27\_11a}, $100\text{k}$: $990{,}752{,}395{,}030/10^{12}$; \code{T\_27\_11b\_r1}/\code{r3}, $350\text{k}$: $999{,}408{,}580{,}169/10^{12}$), hence \textbf{$11 \in \mathcal{D} \lor 945 \mid \lcm(\mathcal{D})$}.\par}
+  \item \textbf{Upgraded unconditional dichotomy at $\{11, 13\}$ ($9$ forced moduli):} {\sloppy Without any assumption on $21$, if $11, 13 \notin \mathcal{D}$ then \emph{all nine} moduli \textbf{$\{17, 19, 21, 23, 25, 27, 35, 45, 63\} \subseteq \mathcal{D}$} are forced (combining \code{T\_21\_11} with eight $\{11,13,m\}$-out reductions, $m \in \{17, 19, 23, 25, 27, 35, 45, 63\}$). Together with $11 \in \mathcal{D} \lor 945 \mid \lcm(\mathcal{D})$, this forces unconditionally:\par}
+  \[\mathbf{3{,}465 \mid \lcm(\mathcal{D}) \;\lor\; 12{,}285 \mid \lcm(\mathcal{D}) \;\lor\; 35{,}102{,}025 \mid \lcm(\mathcal{D})},\]
+  a $3\times$ jump on the $13 \in \mathcal{D}$ branch (from $4{,}095$) and a $437\times$ jump on the third branch (from $80{,}325$ in v$1.1$).
+  \item \textbf{Upgraded Branch~B dichotomy ($21 \notin \mathcal{D}$):} Combining $\{11, 13, 25, 27, 35, 45\} \subseteq \mathcal{D}$ ($675{,}675 \mid \lcm(\mathcal{D})$) with eight exact 2D weighted-indicator Stage-$7$ certificates (\code{T\_21\_17\_19}, \code{T\_21\_49\_63}, \code{T\_21\_17\_63}, \code{T\_21\_19\_63}, \code{T\_21\_17\_49}, \code{T\_21\_19\_49}, \code{T\_21\_17\_23}, \code{T\_21\_19\_23}), we prove
+  \[\mathbf{21 \in \mathcal{D} \;\lor\; 218{,}243{,}025 \mid \lcm(\mathcal{D}) \;\lor\; 1{,}849{,}322{,}475 \mid \lcm(\mathcal{D}) \;\lor\; 2{,}066{,}889{,}825 \mid \lcm(\mathcal{D})}\]
+  ($19\times$ jump in the minimum Branch~B $\lcm$ from $11{,}486{,}475$ in v$1.1$), and independently
+  \[\mathbf{21 \in \mathcal{D} \;\lor\; 63 \in \mathcal{D} \;\lor\; 1{,}527{,}701{,}175 \mid \lcm(\mathcal{D})}\]
+  ($19\times$ jump over v$1.1$'s $80{,}405{,}325$).
+  \item \textbf{New global $\min \mathcal{D} = 9$ upper-bound record:} Certified bounds $1{,}069{,}936{,}467{,}046 / 10^{12} \approx 1.069936$ ($100\text{k}$), $1{,}067{,}176{,}296{,}619 / 10^{12} \approx 1.067176$ ($200\text{k}$), and \textbf{$1{,}065{,}988{,}562{,}827 / 10^{12} \approx 1.065988$ ($350\text{k}$)}, improving upon Dai--Li--Li--Yi (\code{arXiv:2611.15110}, $1.1068$) by $-0.0408$ and Xiang (\code{hexagon:2612.01061v1}, $1.0867$) by $-0.0207$.
+\end{enumerate}
+{\sloppy All $35$ certificates (including two negative controls strictly $> 1$) are generated in zero-float outward-rounded \code{\_\_int128} C++ arithmetic (with exact $256$-bit \code{ceil\_mul\_div\_u128}, compiled under \code{-O3 -DNDEBUG}, zero \code{<cassert>}), cross-verified across all $35/35$ files in pure Python \code{int} arithmetic (\code{verify\_r2\_exact.py} under \code{python3 -I -O}, zero \code{assert}), audited across $11$ representative certificates (covering all five kinds $0$--$4$ and both negative controls) by a minimal single-file textbook auditor (\code{audit\_cert\_minimal.py}, \code{python3 -I -O}), and independently verified across all $35/35$ files by a compiled zero-Mathlib Lean~4 executable (\code{VerifyCert.lean} / \code{lake exe verify\_cert}) directly executing the exact fixed-point integer primitives (\code{FixedPointCore.lean}) proved sound in \code{FixedPointSoundness.lean} (all \mbox{\code{diff == 0}}). All \textbf{$116$ analytical, mass-conservation, fixed-point integer soundness, and symmetry-reduction declarations} are formalized in Lean~4 (\code{v4.37.1} / Mathlib4) with zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}.\par}
+\end{abstract}
+
+\section{Introduction and Context}
+
+Let $\mathcal{C} = \{a_d \pmod d : d \in \mathcal{D}\}$ be a finite covering system of $\Z$ with distinct odd moduli $d > 1$. Following Balister--Bollob\'as--Morris--Sahasrabudhe--Tiba (BBMST)~\cite{BBMST2022}, recent work has dramatically narrowed the structure of hypothetical odd covering systems:
+\begin{itemize}
+  \item Mian--Siddique~\cite{MianSiddique2026} (\code{arXiv:2607.25628}, July 2026) obtained kernel-checked exclusions proving that any odd distinct covering of $\Z$ satisfies $\lcm(\mathcal{D}) > 10{,}000$.
+  \item Schroeder~\cite{Schroeder2026} (Zenodo, September 2026) proved that any odd distinct covering system has at least nine prime divisors, $\omega(\lcm(\mathcal{D})) \ge 9$.
+  \item Dai--Li--Li--Yi~\cite{DaiLiLiYi2026} (\code{arXiv:2611.15110}, November 2026) studied moduli of distinct covering systems, proving $45 \mid \lcm(\mathcal{D})$ and establishing an upper bound of $1.1068$ for $\min \mathcal{D} = 9$.
+  \item {\sloppy Gokalp~\cite{Gokalp2026} (\code{aiXiv:2611.03226}, November 2026, as cited in~\cite{Xiang2026}) established $\lcm(\mathcal{D}) \ge 11{,}486{,}475$ and $315 \mid \lcm(\mathcal{D})$ or $2025 \mid \lcm(\mathcal{D})$ or $3375 \mid \lcm(\mathcal{D})$.\par}
+  \item Xiang~\cite{Xiang2026} (Hexagon \code{2612.01061v1}, December 2026) analyzed a structural barrier in the prime-by-prime BBMST union-bound framework using $\theta$-splitting, improving the general $\min \mathcal{D} = 9$ upper bound to $1.0867$, and explicitly suggested in Section~5 that case-splitting on small composite moduli could narrow or close $\min \mathcal{D} = 9$.
+  \item Fang~\cite{Fang2026} (Hexagon \code{2612.01077v1}, December 2026) proved that the least common multiple of an odd distinct covering exceeds $10^{15}$.
+\end{itemize}
+
+In version~$1.1$ of this work, we established forced moduli ($15 \in \mathcal{D}$, $21 \lor 27$, $21 \lor 35$, hence $315 \mid \lcm(\mathcal{D})$), a $5$-modulus unconditional dichotomy at $\{11, 13\}$ ($3{,}465 \lor 4{,}095 \lor 80{,}325 \mid \lcm(\mathcal{D})$), and a Branch~B dichotomy at $21$ ($11{,}486{,}475 \lor 12{,}837{,}825 \mid \lcm(\mathcal{D})$ and $63 \in \mathcal{D} \lor 80{,}405{,}325 \mid \lcm(\mathcal{D})$). In version~$2.0$, we introduce an exact, unconditionally sound \emph{mass-conservation discount factor} $\max(0, 1 - V_{t+1}(1))$ inside the convex-grid \code{R2} $T_p$ operator (Section~\ref{sec:r2}), yielding dramatic upgrades across every theorem family:
+
+\begin{theorem}[Unconditional $11 \in \mathcal{D} \lor 27 \in \mathcal{D}$, $\{11, 13\}$ dichotomy, and divisibility]\label{thm:315}
+Let $\mathcal{C}$ be a finite covering system of $\Z$ with distinct odd moduli $\mathcal{D} \subset \N_{>1}$. If $\min \mathcal{D} = 9$, then $15 \in \mathcal{D}$, $21 \in \mathcal{D} \lor 27 \in \mathcal{D}$, $21 \in \mathcal{D} \lor 35 \in \mathcal{D}$ (hence $315 \mid \lcm(\mathcal{D})$), and unconditionally $11 \in \mathcal{D} \lor 27 \in \mathcal{D}$ (hence $11 \in \mathcal{D} \lor 945 \mid \lcm(\mathcal{D})$). Moreover,
+\[
+  11 \in \mathcal{D}
+  \qquad\lor\qquad
+  13 \in \mathcal{D}
+  \qquad\lor\qquad
+  \{17, 19, 21, 23, 25, 27, 35, 45, 63\} \subseteq \mathcal{D}.
+\]
+Consequently, unconditionally,
+\[
+  3{,}465 \mid \lcm(\mathcal{D})
+  \qquad\lor\qquad
+  12{,}285 \mid \lcm(\mathcal{D})
+  \qquad\lor\qquad
+  35{,}102{,}025 \mid \lcm(\mathcal{D}),
+\]
+where $12{,}285 = \lcm(945, 13)$ and $35{,}102{,}025 = 3^3 \cdot 5^2 \cdot 7 \cdot 17 \cdot 19 \cdot 23 = \lcm(315, 17, 19, 23, 25, 27)$.
+\end{theorem}
+
+\begin{theorem}[Upgraded Branch~B dichotomy at $21$]\label{thm:dichotomy}
+Let $\mathcal{C}$ be a finite covering system of $\Z$ with distinct odd moduli $\mathcal{D} \subset \N_{>1}$ and $\min \mathcal{D} = 9$. Then $21 \in \mathcal{D} \lor m \in \mathcal{D}$ for every $m \in \{11, 13, 25, 27, 35, 45\}$ (forcing $675{,}675 \mid \lcm(\mathcal{D})$ whenever $21 \notin \mathcal{D}$), and moreover:
+\begin{align*}
+  21 \in \mathcal{D}
+  &\qquad\lor\qquad
+  218{,}243{,}025 \mid \lcm(\mathcal{D}) \\
+  &\qquad\lor\qquad
+  1{,}849{,}322{,}475 \mid \lcm(\mathcal{D})
+  \qquad\lor\qquad
+  2{,}066{,}889{,}825 \mid \lcm(\mathcal{D}),
+\end{align*}
+and independently
+\[
+  21 \in \mathcal{D}
+  \qquad\lor\qquad
+  63 \in \mathcal{D}
+  \qquad\lor\qquad
+  1{,}527{,}701{,}175 \mid \lcm(\mathcal{D}).
+\]
+Here $218{,}243{,}025 = \lcm(675{,}675, 17, 19)$, $1{,}527{,}701{,}175 = \lcm(675{,}675, 17, 19, 49)$, $1{,}849{,}322{,}475 = \lcm(675{,}675, 17, 23, 49)$, and $2{,}066{,}889{,}825 = \lcm(675{,}675, 19, 23, 49)$.
+\end{theorem}
+
+\begin{theorem}[New general $\min \mathcal{D} = 9$ upper bound]\label{thm:m9-bound}
+For any finite odd distinct covering system $\mathcal{C}$ with $\min \mathcal{D} = 9$, the mass-discounted convex-grid \code{R2} $T_p$ certificate yields
+\begin{align*}
+  \mathrm{TOT}_{\mathrm{gen},9}(100\text{k}) &\le \frac{1{,}069{,}936{,}467{,}046}{10^{12}} \approx 1.069936, \\
+  \mathrm{TOT}_{\mathrm{gen},9}(200\text{k}) &\le \frac{1{,}067{,}176{,}296{,}619}{10^{12}} \approx 1.067176, \\
+  \mathrm{TOT}_{\mathrm{gen},9}(350\text{k}) &\le \frac{1{,}065{,}988{,}562{,}827}{10^{12}} \approx 1.065988.
+\end{align*}
+\end{theorem}
+
+\section{Pre-Formalization Soundness Audit and Architecture Pivot}\label{sec:audit}
+
+Prior to formalization, we audited an earlier multi-vertex non-nested mod-$9$/mod-$27$ prototype (\code{cert\_gen\_minmod9.cpp}) and caught \textbf{three genuine hazards}:
+\begin{enumerate}
+  \item \textbf{Single-$r_t$ branch heuristic failure:} When $a_{q\cdot 3^{d_0+1}}$ and $a_{q\cdot 3^{d_0+2}}$ split across branches of unequal weights $w_r$ and distortions $g_r$, placing all probability mass on one maximizing branch $r_t$ can strictly underestimate $\E[\Phi]$. Explicit counterexample: $w_1=1, b_1=4, g_1=3/2, w_2=10, b_2=3, g_2=6/5, \Phi(u)=(u-4)_+$ yields a real expectation $2.500 > 2.000$.
+  \item \textbf{Pulling $\max$ outside $\E_X$:} Pulling $\max_v$ outside the expectation over lower primes violates soundness unless bounded pointwise per level.
+  \item \textbf{Nesting pitfall in $15 \notin \mathcal{D}$:} An earlier diagnostic subtracted $1/5$ whenever $h \ge 2$ without separating $d=3$ and $d=9$.
+\end{enumerate}
+
+We discarded that prototype and adopted the \textbf{Convex-Grid \code{R2} $T_p$ + $D_3^*$ architecture}: all single-branch theorems require $d_0 = 0$, while $21 \lor 27$, $11 \lor 27$, and $11 \lor 13 \lor 27$ use a mod-$9$ partition ($d_0=2$) with exact non-nested $L_5$ (and $L_7$ when $21 \notin \mathcal{D}$) via our partition-free discrete convex-order theorem (Section~\ref{sec:icx}).
+
+\section{The Partition-Free Discrete Convex-Order Theorem}\label{sec:icx}
+
+A function $\Phi : \N \to \Q$ is \emph{discretely increasing and convex} (\code{DiscreteICX}) if for all $n \ge 1$, $\Phi(n) \le \Phi(n+1)$ and $\Phi(n+1) - \Phi(n) \le \Phi(n+2) - \Phi(n+1)$.
+
+\begin{lemma}[Deterministic telescoping bound]\label{lem:icx-det}
+For any \code{DiscreteICX} $\Phi : \N \to \Q$, $b \ge 1$, and $y : \mathrm{Fin}\,m \to \{\mathrm{false},\mathrm{true}\}$,
+\[
+  \Phi\!\bigl(b + \#\{k : y_k = \mathrm{true}\}\bigr) - \Phi(b)
+  \;\le\;
+  \sum_{k=0}^{m-1} \mathbf{1}_{y_k = \mathrm{true}}\,\bigl(\Phi(b+k+1) - \Phi(b+k)\bigr).
+\]
+\end{lemma}
+
+\begin{theorem}[Partition-free convex-order bound]\label{thm:pf-icx}
+Let $\iota, \Omega$ be finite nonempty sets, $\Phi : \N \to \Q$ be \code{DiscreteICX}, and for each $r \in \iota$ let $w_r \ge 0$, $g_r \ge 0$, $b_r \ge 1$, and $\mu_r$ be a probability measure on $\Omega$. For any $\mathrm{assign} : \mathrm{Fin}\,m \to \iota$ and events $E_t \subseteq \Omega$ with $\mu_{\mathrm{assign}(t)}(E_t) \le g_{\mathrm{assign}(t)} p_t$ ($p_t \ge 0$),
+\begin{align*}
+  \sum_{r \in \iota} w_r\,\E_{\mu_r}\!\Bigl[\Phi\!\bigl(b_r + \#\{t : \mathrm{assign}(t) = r \land E_t\}\bigr)\Bigr]
+  \;\le\; &\sum_{r \in \iota} w_r \Phi(b_r) \\
+  &+ \sum_{t=0}^{m-1} p_t \max_{r \in \iota} \Bigl(w_r g_r \bigl(\Phi(b_r+t+1) - \Phi(b_r+t)\bigr)\Bigr).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Enumerate $\{t : \mathrm{assign}(t) = r\}$ strictly as $t_0 < \dots < t_{\ell-1}$, so $j \le t_j$. Apply Lemma~\ref{lem:icx-det} pointwise, take expectation under $\mu_r$, use discrete convexity $\Phi(b_r+j+1)-\Phi(b_r+j) \le \Phi(b_r+t_j+1)-\Phi(b_r+t_j)$, multiply by $w_r$, sum over $r$, and bound each term by $\max_{r \in \iota}$ independently at each $t$.
+\end{proof}
+
+\begin{lemma}[Weighted-indicator convex bound and Abel summation]\label{lem:weighted-icx}
+For any $b, d \in \Q$, non-negative weights $c_0,\dots,c_{m-1} \ge 0$, and $y : \mathrm{Fin}\,m \to \{\mathrm{false},\mathrm{true}\}$, writing $\mathrm{pref}_j = b + \sum_{k < j} c_k$ and $\phi(u) = \max(0, u - d)$,
+\[
+  \phi\!\Bigl(b + \sum_{k=0}^{m-1} \mathbf{1}_{y_k} c_k\Bigr) - \phi(b)
+  \;\le\;
+  \sum_{k=0}^{m-1} \mathbf{1}_{y_k}\,\bigl(\phi(\mathrm{pref}_{k+1}) - \phi(\mathrm{pref}_k)\bigr).
+\]
+Consequently, for any finite weighted space $(\Omega, \mu)$ with $\mu(E_k) \le p_k$,
+$\E_\mu[\phi(b + \sum \mathbf{1}_{E_k} c_k)] \le (\sum \mu)\phi(b) + \sum_{k} p_k \bigl(\phi(\mathrm{pref}_{k+1}) - \phi(\mathrm{pref}_k)\bigr)$.
+Together with the finite Abel summation identity
+\[
+  f(0) + \sum_{k=0}^{m-1} p_{k+1}\bigl(f(k+1)-f(k)\bigr)
+  = \sum_{k=0}^{m} \bigl(p_k - p_{k+1}\bigr) f(k)
+  \qquad (p_0 = 1,\, p_{m+1} = 0),
+\]
+this yields an unconditionally sound 2D product-measure bound on $S_3 \times S_5$ for Stage-$7$ over common denominator $294$ (\code{kind = 3}), without any nesting assumptions in either $x_3$ or $x_5$.
+\end{lemma}
+
+\section{Stage-\texorpdfstring{$3$}{3}, Stage-\texorpdfstring{$5$}{5}, Stage-\texorpdfstring{$7$}{7}, and Excluded-Prime Bounds}\label{sec:stages}
+
+\subsection{Standard Stage-\texorpdfstring{$3$}{3} and Stage-\texorpdfstring{$5$}{5} bounds (\texorpdfstring{$d_0 = 0$}{d0 = 0})}
+Since $3 \notin \mathcal{D}$, every residue class mod $3^k$ has measure at most $(6/5)\cdot 3^{-k}$ (\code{stage3\_std\_m9\_density}). With $5 \notin \mathcal{D}$ and threshold $\delta_5$:
+\begin{itemize}
+  \item General $\min \mathcal{D} = 9$ ($\delta_5 = 1/20, c_5 = 20/19$): $L_5 = \frac{20}{19}(\frac{1}{4}\cdot\frac{3}{5}) = \frac{3}{19}$.
+  \item $15 \notin \mathcal{D}$ ($\delta_5 = 1/20$): $L_5 = \frac{20}{19}(\frac{1}{20}\cdot\frac{2}{5} + \frac{1}{4}\cdot\frac{1}{5}) = \frac{7}{95}$.
+  \item $45 \notin \mathcal{D}$ ($\delta_5 = 1/20$): $L_5 = \frac{20}{19}(\frac{1}{4}\cdot\frac{2}{5} + \frac{1}{20}\cdot\frac{2}{15} + \frac{1}{4}\cdot\frac{1}{15}) = \frac{37}{285}$.
+  \item $25 \notin \mathcal{D}$ ($\delta_5 = 1/100, c_5 = 100/99$): $L_5 = \frac{100}{99}(\frac{1}{4}\cdot\frac{3}{5}) = \frac{5}{33}$ (with tighter $g_5 = 100/99$).
+\end{itemize}
+
+\subsection{Zero-nesting and exact 2D Stage-\texorpdfstring{$7$}{7} bounds (\texorpdfstring{\code{kind = 2, 3}}{kind = 2, 3})}
+When $7, 21 \notin \mathcal{D}$ and $\delta_7 = 1/21$ ($c_7 = 21/20$), pointwise linearity yields (\code{kind = 2}): $L_7 \le 293/3800$ ($21,35\notin\mathcal{D}$), $413/3800$ ($21\notin\mathcal{D}$), and $2093/19800$ ($21,25\notin\mathcal{D}$), with $lp_7 = 0$ and $\kappa_7(1) \le \min(g_{c,7}, 42/41)$. In all ten \code{kind = 3} certificates (\code{T\_11\_13\_35}, \code{T\_11\_13\_63}, \code{T\_21\_17\_19}, \code{T\_21\_49\_63}, \code{T\_21\_17\_63}, \code{T\_21\_19\_63}, \code{T\_21\_17\_49}, \code{T\_21\_19\_49}, \code{T\_21\_17\_23}, \code{T\_21\_19\_23}), $L_7$ is computed over denominator $294$ via Lemma~\ref{lem:weighted-icx} (with $\kappa_7(1) \le \min(g_{c,7}, 294/293)$ when $49 \notin \mathcal{D}$, and $42/41$ otherwise). Note that \code{T\_11\_13\_35} and \code{T\_11\_13\_63} do \emph{not} assume $21 \notin \mathcal{D}$ (\code{drop21 = false}).
+
+\subsection{Excluded primes \texorpdfstring{$p \in \{11, 13, 17, 19, 23\}$}{p in {11, 13, 17, 19, 23}} inside the R2 chain}
+Whenever a prime $p \ge 11$ is assumed absent from $\mathcal{D}$, the $d=1$ divisor contributes at most $1/(p(p-1))$ instead of $1/(p-1)$, saving $1/p$ on every fiber $h$:
+\[
+  a_p(h) = \max\!\left(0,\, \frac{p h - (p-1)}{p(p-1)}\right),
+\]
+with exact rational thresholds $\delta_p = k_n / (p(p-1))$ aligned to the exact breakpoints.
+
+\subsection{Mod-\texorpdfstring{$9$}{9} branch distortion and \texorpdfstring{$D_3^*$}{D3*} (\texorpdfstring{$27 \notin \mathcal{D}$}{27 not in D}, \texorpdfstring{\code{kind = 1, 4}}{kind = 1, 4})}
+Deleting $a_9 \pmod 9$ leaves $8$ branches $R_9 = \{1,\dots,8\}$ with $\sum_{k\ge 4} 3^{-(k-2)} \le 1/6$ and $\sum_{k\ge 5} 3^{-(k-2)} \le 1/18$:
+\begin{itemize}
+  \item \textbf{Case a ($81 \notin \mathcal{D}$ or $a_{81} \equiv 0 \pmod 9$):} Uniform $g_r \le 18/17$, $w_r = 1/8$ ($W=8$), $\max_r(w_r g_r) = 9/68$.
+  \item \textbf{Case b ($a_{81} \equiv r_4 \in R_9 \pmod 9$):} $w_{r_4} = 15/134$ ($g_{r_4} \le 6/5$), $w_r = 17/134$ for $r \ne r_4$ ($g_r \le 18/17$), equalizing $w_r g_r = 9/67$. Multiplication by units $(\Z/9\Z)^\times = \{1,2,4,5,7,8\}$ preserves mod-$3$ equivalence and reduces $r_4$ to $\{1, 3\}$ (\code{mod9\_unit\_orbit\_reduction}).
+\end{itemize}
+In \code{kind = 1} ($21, 27 \notin \mathcal{D}$), exact non-nested $L_5, L_7$ are computed via Theorem~\ref{thm:pf-icx} with $\kappa_7(1) \le 42/41$. In \code{kind = 4} (\code{T\_11\_13\_27a}/\code{b\_r1}/\code{b\_r3} and \code{T\_27\_11a}/\code{b\_r1}/\code{b\_r3}, where $21$ is \emph{not} assumed absent), $L_5$ and $D_3^*$ are identical to \code{kind = 1}, while $L_7 = 0$ and $p=7$ stays inside the \code{R2} chain as in \code{kind = 0}.
+
+\section{Mass-Discounted \texorpdfstring{\code{R2}}{R2} \texorpdfstring{$T_p$}{Tp} Operator and Rosser--Bernoulli Tail}\label{sec:r2}
+
+\subsection{The unconditionally sound mass-conservation discount \texorpdfstring{$\max(0, 1 - V_{t+1}(1))$}{max(0, 1 - V(1))}}
+At prime $p = p_t \ge 7$, a surviving state $x \in \Omega_t$ incurs exact soft-twist fiber loss $\ell_t(x) \in [0, \mathrm{lp}_t(H_{\mathrm{now}}(x))]$ and passes survival mass $1 - \ell_t(x)$ into stage $t+1$ with future multiplicity $H_{\mathrm{future}}(x) \ge 1$. Instead of dropping the $(1 - \ell_t(x))$ factor (as in v$1.1$, implicitly bounding $1 - \ell_t(x) \le 1$), we retain it exactly:
+\begin{align*}
+  \ell_t(x) + (1 - \ell_t(x))\, V_{t+1}(H_{\mathrm{future}}(x))
+  &= V_{t+1}(H_{\mathrm{future}}(x)) + \ell_t(x)\bigl(1 - V_{t+1}(H_{\mathrm{future}}(x))\bigr) \\
+  &\le V_{t+1}(H_{\mathrm{future}}(x)) + \mathrm{lp}_t(H_{\mathrm{now}}(x))\,\max\!\bigl(0, 1 - V_{t+1}(1)\bigr),
+\end{align*}
+because $V_{t+1}$ is monotone (\code{DiscreteICX.mono}) and $H_{\mathrm{future}}(x) \ge 1$ pointwise, so $V_{t+1}(H_{\mathrm{future}}(x)) \ge V_{t+1}(1)$ always. Crucially, $m_t := \max(0, 1 - V_{t+1}(1)) \ge 0$ is a \emph{constant independent of $x$}, so linearity of expectation and discrete convex order apply unchanged (\code{soft\_twist\_mass\_le}, \code{r2\_step\_abstract\_sharpened}).
+
+\textbf{Exact timing for external $L_7$ and $L_5$.} External Stage-$7$ loss occurs immediately before $p = 11$, so it is multiplied by $m_{L_7} = \max(0, 1 - V_{11}(1))$; external Stage-$5$ loss occurs immediately before $p = 7$, so it is multiplied by $m_{L_5} = \max(0, 1 - V_7(1))$ (\code{external\_loss\_mass\_discount}). Because $V_{t+1}(1) = V_{\mathrm{int}}[0]/\mathrm{SCALE}$ \emph{with equality} (\code{ValidConvexGrid.eval\_at\_node}), the integer factor \code{mult\_lp = max(0, SCALE - V[0])} incurs \emph{zero} rounding error (\code{multLpNat\_spec}), and both \code{mul\_up(lp\_up, mult\_lp)} and the discounted cubic-tail term \code{ceil\_div(cn * mult\_lp * C3\_RATIO, cd * qm1 * xmax2)} are strictly outward-rounded (\code{xiang\_theta\_mass\_int\_sound}, \code{c3\_mass\_step\_int\_sound}).
+
+\begin{remark}[Why pointwise $1 - V_{t+1}(h)$ fails under anti-correlation]\label{rem:anticorr}
+One might be tempted to replace the constant $\max(0, 1 - V_{t+1}(1))$ by the pointwise factor $\max(0, 1 - V_{t+1}(h))$ inside $T_p$. That stronger inequality is \emph{unsound} because $\mathrm{lp}(h)\max(0, 1 - V(h))$ is non-convex and fails under anti-correlation between $H_{\mathrm{now}}$ and $H_{\mathrm{future}}$. Explicit two-state counterexample (equal weights $1/2$ each): suppose $V_{t+1}(h) = 0.2$ for $h = 1$ and $V_{t+1}(h) = 0.6$ for $h = 10$, with $\ell = 0.5$ when $H_{\mathrm{now}} = 10$ and $\ell = 0$ when $H_{\mathrm{now}} = 1$. Under anti-correlation $(H_{\mathrm{now}}, H_{\mathrm{future}}) \in \{(10, 1), (1, 10)\}$, the true expectation is $\frac{1}{2}(0.5 + 0.5\cdot 0.2) + \frac{1}{2}(0 + 1\cdot 0.6) = 0.60$, whereas pairing $\ell(h)$ with $(1 - V_{t+1}(h))$ yields $\frac{1}{2}(0.5\cdot 0.4 + 0.6) + \frac{1}{2}(0 + 0.2) = 0.50 < 0.60$ (in an unnormalized $5$-scaled version, $3.0 > 2.6$). By contrast, our constant $\max(0, 1 - V_{t+1}(1))$ yields $\frac{1}{2}(0.5\cdot 0.8 + 0.6) + \frac{1}{2}(0 + 0.2) = 0.60 \ge 0.60$ and passes all negative controls, including known even covering systems ($\min \mathcal{D} = 20$ gives $6.76 \gg 1$, $\min \mathcal{D} = 4$ gives $8.51 \gg 1$, and $\min \mathcal{D} = 7$ odd gives $1.25 > 1$).
+\end{remark}
+
+\subsection{Integer grid and Rosser--Bernoulli tail}
+At each prime $p \ge 7$ with threshold $\delta_p = k_n/k_d \in (0,1)$, $c_p = 1/(1-\delta_p)$, and $g_c = \min(p, c_p)$, we evaluate the mass-discounted BBMST + Xiang operator on $g_x[0..846]$ ($1..512$, then $\lceil 1.03\, g_x[i] \rceil$ up to $x_{\max} = 10{,}257{,}851$), enforcing exact cross-multiplied convex upper closure and boundary glue to $C_3 h^3$ at every prime. Every integer primitive---rounding, \code{mul\_up}, sequential-vs-power division equivalence, linear interpolation, convex closure, boundary glue, the $e \ge 11$ geometric tail constant $2197$, exact \code{multLpNat}, and discounted Xiang $\theta$-splitting---is formally verified in \code{FixedPointSoundness.lean}.
+
+Above $p_{\max}$ we fix $\delta_t = 19/40$ ($c_t = 40/21$), sum exactly over $p \in (p_{\max}, 10^7]$ via $256$-bit \code{ceil\_mul\_div\_u128}, and bound $p > 10^7$ ($N = \pi(10^7) = 664{,}579$, $p_N = 9{,}999{,}991 > 13N$, kernel-checked in \code{rosser\_threshold\_check}) via Rosser (1939)~\cite{Rosser1939} and weighted AM--GM telescoping by $\mathrm{factor}\cdot E_3(p_N)/(1440 N^2)$. Exact tail coefficients at $\mathrm{SCALE}_{C_3} = 10^{18}$ are:
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$p_{\max}=30\text{k}$ & $p_{\max}=100\text{k}$ & $p_{\max}=200\text{k}$ & $p_{\max}=250\text{k}$ & $p_{\max}=350\text{k}$ \\
+\midrule
+$149{,}277 \times 10^{-15}$ & $10{,}891 \times 10^{-15}$ & $2{,}477 \times 10^{-15}$ & $1{,}543 \times 10^{-15}$ & $760 \times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Quadruple Zero-Float Verification Table (\texorpdfstring{$35/35$}{35/35} Exact Match)}\label{sec:verification}
+
+Table~\ref{tab:certs} lists all $35$ exact zero-float v$2.0$ certificates generated under the mass-conservation discount factor $\max(0, 1 - V_{t+1}(1))$, including both negative controls strictly above $1$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{llrrrlc}
+\toprule
+Certificate ID & Case / Parameters & $p_{\max}$ & $L_5^{\mathrm{pre}}$ & $L_7^{\mathrm{pre}}$ & Exact Int ($\times 10^{12}$) & Status \\
+\midrule
+\code{T1\_15out} & Thm.~1: $15 \notin \mathcal{D}$, 1-br & $100\text{k}$ & $0.0736$ & $0.0000$ & $988{,}737{,}916{,}404$ & PASS ($<1$) \\
+\code{T2a\_81o} & Thm.~2a: $21,27 \notin \mathcal{D}$, $81\notin\mathcal{D}/0$ & $100\text{k}$ & $0.1489$ & $0.1022$ & $976{,}129{,}904{,}147$ & PASS ($<1$) \\
+\code{T2b\_r1} & Thm.~2b: $21,27 \notin \mathcal{D}$, $a_{81}\!\equiv\!1\,(9)$ & $100\text{k}$ & $0.1512$ & $0.1032$ & $987{,}953{,}624{,}524$ & PASS ($<1$) \\
+\code{T2b\_r3} & Thm.~2b: $21,27 \notin \mathcal{D}$, $a_{81}\!\equiv\!3\,(9)$ & $100\text{k}$ & $0.1512$ & $0.1032$ & $987{,}953{,}624{,}524$ & PASS ($<1$) \\
+\code{T\_27\_11a} & $11,27 \notin \mathcal{D}$, $81\notin\mathcal{D}/0$, \code{k=4} (unc.) & $100\text{k}$ & $0.1489$ & $0.0000$ & $990{,}752{,}395{,}030$ & PASS ($<1$) \\
+\code{T\_27\_11b\_r1} & $11,27 \notin \mathcal{D}$, $a_{81}\!\equiv\!1\,(9)$, \code{k=4} (unc.) & $350\text{k}$ & $0.1512$ & $0.0000$ & $999{,}408{,}580{,}169$ & PASS ($<1$) \\
+\code{T\_27\_11b\_r3} & $11,27 \notin \mathcal{D}$, $a_{81}\!\equiv\!3\,(9)$, \code{k=4} (unc.) & $350\text{k}$ & $0.1512$ & $0.0000$ & $999{,}408{,}580{,}169$ & PASS ($<1$) \\
+\code{T\_21\_35} & $21,35 \notin \mathcal{D}$, 1-br & $100\text{k}$ & $0.1578$ & $0.0771$ & $990{,}941{,}862{,}786$ & PASS ($<1$) \\
+\code{T\_21\_11} & $21,11 \notin \mathcal{D}$, 1-br & $100\text{k}$ & $0.1578$ & $0.1086$ & $989{,}297{,}413{,}166$ & PASS ($<1$) \\
+\code{T\_21\_45} & $21,45 \notin \mathcal{D}$, 1-br & $200\text{k}$ & $0.1298$ & $0.1086$ & $992{,}649{,}518{,}781$ & PASS ($<1$) \\
+\code{T\_21\_25} & $21,25 \notin \mathcal{D}$, $d_5\!=\!1/100$ & $250\text{k}$ & $0.1515$ & $0.1057$ & $993{,}064{,}206{,}493$ & PASS ($<1$) \\
+\code{T\_21\_13} & $21,13 \notin \mathcal{D}$, 1-br & $350\text{k}$ & $0.1578$ & $0.1086$ & $993{,}539{,}359{,}340$ & PASS ($<1$) \\
+\midrule
+\code{T\_11\_13\_17} & $11,13,17 \notin \mathcal{D}$ (unc.) & $250\text{k}$ & $0.1578$ & $0.0000$ & $993{,}399{,}064{,}818$ & PASS ($<1$) \\
+\code{T\_11\_13\_19} & $11,13,19 \notin \mathcal{D}$ (unc., v$2.0$) & $250\text{k}$ & $0.1578$ & $0.0000$ & $996{,}469{,}766{,}792$ & PASS ($<1$) \\
+\code{T\_11\_13\_23} & $11,13,23 \notin \mathcal{D}$ (unc., v$2.0$) & $350\text{k}$ & $0.1578$ & $0.0000$ & $999{,}303{,}602{,}741$ & PASS ($<1$) \\
+\code{T\_11\_13\_25} & $11,13,25\notin\mathcal{D}$, $d_5\!=\!1/100$ (unc.) & $100\text{k}$ & $0.1515$ & $0.0000$ & $984{,}485{,}919{,}908$ & PASS ($<1$) \\
+\code{T\_11\_13\_45} & $11,13,45 \notin \mathcal{D}$ (unc.) & $100\text{k}$ & $0.1298$ & $0.0000$ & $983{,}326{,}466{,}124$ & PASS ($<1$) \\
+\code{T\_11\_13\_35} & $11,13,35\notin\mathcal{D}$, exact $L_7$ (unc.) & $100\text{k}$ & $0.1578$ & $0.0825$ & $991{,}385{,}250{,}119$ & PASS ($<1$) \\
+\code{T\_11\_13\_63} & $11,13,63\notin\mathcal{D}$, exact $L_7$ (unc., v$2.0$) & $100\text{k}$ & $0.1578$ & $0.0783$ & $987{,}204{,}707{,}378$ & PASS ($<1$) \\
+\code{T\_11\_13\_27a} & $11,13,27\notin\mathcal{D}$, \code{k=4} (unc.) & $100\text{k}$ & $0.1489$ & $0.0000$ & $966{,}037{,}109{,}979$ & PASS ($<1$) \\
+\code{T\_11\_13\_27b\_r1} & $11,13,27\notin\mathcal{D}$, $a_{81}\!\equiv\!1\,(9)$, \code{k=4} & $100\text{k}$ & $0.1512$ & $0.0000$ & $978{,}310{,}306{,}738$ & PASS ($<1$) \\
+\code{T\_11\_13\_27b\_r3} & $11,13,27\notin\mathcal{D}$, $a_{81}\!\equiv\!3\,(9)$, \code{k=4} & $100\text{k}$ & $0.1512$ & $0.0000$ & $978{,}310{,}306{,}738$ & PASS ($<1$) \\
+\midrule
+\code{T\_21\_17\_19} & $21,17,19 \notin \mathcal{D}$, exact $L_7$ & $250\text{k}$ & $0.1578$ & $0.1055$ & $992{,}345{,}814{,}023$ & PASS ($<1$) \\
+\code{T\_21\_49\_63} & $21,49,63\notin\mathcal{D}$, $d_7\!=\!4/147$ & $100\text{k}$ & $0.1578$ & $0.0837$ & $990{,}861{,}562{,}227$ & PASS ($<1$) \\
+\code{T\_21\_17\_63} & $21,17,63 \notin \mathcal{D}$, exact $L_7$ & $100\text{k}$ & $0.1578$ & $0.0855$ & $986{,}148{,}968{,}289$ & PASS ($<1$) \\
+\code{T\_21\_19\_63} & $21,19,63 \notin \mathcal{D}$, exact $L_7$ (v$2.0$) & $100\text{k}$ & $0.1578$ & $0.0855$ & $988{,}677{,}208{,}195$ & PASS ($<1$) \\
+\code{T\_21\_17\_49} & $21,17,49 \notin \mathcal{D}$, $d_7\!=\!4/147$ (v$2.0$) & $100\text{k}$ & $0.1578$ & $0.1033$ & $997{,}246{,}144{,}893$ & PASS ($<1$) \\
+\code{T\_21\_19\_49} & $21,19,49 \notin \mathcal{D}$, $d_7\!=\!4/147$ (v$2.0$) & $250\text{k}$ & $0.1578$ & $0.1033$ & $996{,}612{,}822{,}573$ & PASS ($<1$) \\
+\code{T\_21\_17\_23} & $21,17,23 \notin \mathcal{D}$, exact $L_7$ (v$2.0$) & $250\text{k}$ & $0.1578$ & $0.1055$ & $996{,}303{,}670{,}263$ & PASS ($<1$) \\
+\code{T\_21\_19\_23} & $21,19,23 \notin \mathcal{D}$, exact $L_7$ (v$2.0$) & $250\text{k}$ & $0.1578$ & $0.1055$ & $998{,}454{,}838{,}822$ & PASS ($<1$) \\
+\midrule
+\code{T3\_gen\_m9} & General $\min\mathcal{D}=9$ (v$2.0$) & $100\text{k}$ & $0.1578$ & $0.0000$ & $1{,}069{,}936{,}467{,}046$ & $<1.070$ \\
+\code{T3\_gen\_m9\_200k} & General $\min\mathcal{D}=9$ (v$2.0$) & $200\text{k}$ & $0.1578$ & $0.0000$ & $1{,}067{,}176{,}296{,}619$ & $<1.068$ \\
+\code{T3\_gen\_m9\_350k} & General $\min\mathcal{D}=9$ (v$2.0$) & $350\text{k}$ & $0.1578$ & $0.0000$ & $1{,}065{,}988{,}562{,}827$ & RECORD \\
+\midrule
+\code{NC1\_m9\_30k} & Neg.~ctrl: general $\min\mathcal{D}=9$ & $30\text{k}$ & $0.1578$ & $0.0000$ & $1{,}080{,}783{,}493{,}255$ & OK ($>1$) \\
+\code{NC2\_m7\_15out} & Neg.~ctrl: $\min\mathcal{D}=7,\, 15\notin\mathcal{D}$ & $30\text{k}$ & $0.3000$ & $0.0000$ & $1{,}217{,}703{,}533{,}633$ & OK ($>1$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of all $35$ zero-float v$2.1$ certificates (\code{certs\_r2/*.cert}) under the mass-conservation discount factor $\max(0, 1 - V_{t+1}(1))$. Columns $L_5^{\mathrm{pre}}, L_7^{\mathrm{pre}}$ display the pre-discount external Stage-$5/7$ upper bounds; ``Exact Int'' reports the final discounted upper bound $\lceil L_5^{\mathrm{pre}} m_{L_5}\rceil + \lceil L_7^{\mathrm{pre}} m_{L_7}\rceil + E_0$ scaled by $10^{12}$. All $35/35$ files match bit-for-bit (\code{diff == 0}) across \code{cert\_r2\_exact.cpp} (\code{-O3 -DNDEBUG}), \code{verify\_r2\_exact.py} (\code{python3 -I -O}), and the zero-Mathlib compiled Lean~4 executable \code{VerifyCert.lean} (\code{lake exe verify\_cert}), with $11$ representative certificates additionally verified by \code{audit\_cert\_minimal.py} (\code{python3 -I -O}, \code{diff == 0}).}
+\label{tab:certs}
+\end{table}
+
+\begin{remark}[Real-world catch by independent dual verification]
+In an initial v$1.0$ run, all $100\text{k}$ certificates matched Python bit-for-bit, while the two $30\text{k}$ negative controls differed identically by $111{,}793{,}859$. The independent Python \code{int} checker isolated a signed \code{\_\_int128} overflow in $\mathrm{factor}\cdot E_3$ at $p_{\max}=30\text{k}$ ($\approx 4.818\times 10^{38} > 1.701\times 10^{38}$). Replacing it with an exact overflow-free $256$-bit \code{ceil\_mul\_div\_u128} helper resolved the discrepancy completely, yielding exact $35/35$ agreement (\code{diff == 0}) across C++, Python, and Lean~4 \code{verify\_cert}, with zero \code{cn > qd*cd} warnings.
+\end{remark}
+
+\section{Lean 4 Formalization Scope, Trust Boundary, and Axioms}\label{sec:lean}
+
+The Lean~4 project \code{lean\_minmod9/} (\code{v4.37.1}, Mathlib4 \code{v4.37.1}) builds cleanly with zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, and zero \code{Float} (including the standalone checker \code{VerifyCert.lean}). \code{MinMod9/CheckAxioms.lean} audits all \textbf{116 exported declarations} and confirms every single one depends strictly on standard axioms (\code{rosser\_threshold\_check} uses zero axioms; the remaining $115$ use \code{[propext, Classical.choice, Quot.sound]} or a subset):
+{\raggedright\small
+\begin{itemize}
+  \item \code{Defs.lean}: \code{OddCoveringSystem}, \code{nat\_crt\_list}, \code{uncovered\_tuple\_contradicts\_covering}, \code{card\_resClass\_le}.
+  \item \code{ConvexOrder.lean}: \code{DiscreteICX}, \code{discrete\_icx\_indicator\_sum}, \code{sum\_indicator\_icx\_bound}, \code{DiscreteICX.comp\_mul\_left}, \code{partition\_free\_icx\_bound}, \code{weighted\_max\_sub\_indicator\_sum}, \code{weighted\_max\_sub\_expectation\_bound}, \code{abel\_sum\_increments}, \code{weighted\_max\_sub\_product\_stage1}, \code{weighted\_max\_sub\_product\_2d}.
+  \item \code{R2Operator.lean}: \code{bbmst\_cubic\_bound}, \code{xiang\_theta\_split}, \code{xiang\_theta\_anti}, \code{soft\_twist\_loss\_le}, \code{soft\_twist\_kap\_le}, \code{geom\_cube\_sum\_le}, \code{ValidConvexGrid}, \code{slope\_mono}, \code{cubic\_discreteICX}, \code{r2\_step\_abstract}, \code{soft\_twist\_mass\_le}, \code{r2\_step\_abstract\_sharpened}, \code{external\_loss\_mass\_discount}, \code{r2\_chain\_contradiction}, \code{ValidConvexGrid.eval\_at\_node}, \code{ValidConvexGrid.eval\_le\_cubic}, \code{ValidConvexGrid.eval\_discreteICX}, \code{r2\_chain\_induction}, \code{r2\_cert\_reduction\_of\_chain}.
+  \item \code{Stage357.lean}: Stage-$3/5/7$ bounds, mod-$9$ branch distortion bounds, Rosser--Bernoulli tail lemmas, \code{zero\_nesting\_p7\_pointwise}, \code{zero\_nesting\_p7\_21out\_pointwise}, exact rational identities for $L_5, L_7$, \code{geom\_sum\_prime\_le}, \code{excluded\_prime\_alpha\_eq}, \code{drop49\_kap7\_exact}, and \code{rosser\_threshold\_check} ($9{,}999{,}991 > 13 \cdot 664{,}579$).
+  \item \code{FixedPointCore.lean} \& \code{FixedPointSoundness.lean} (7 shared zero-Mathlib primitives + 17 soundness theorems): \code{ceilDivNat\_le\_iff}, \code{ceilDivNat\_spec}, \code{floorDivNat\_spec}, \code{mulUpNat\_spec}, \code{ceilDivNat\_div\_eq}, \code{ceilDivNat\_iter\_eq\_pow}, \code{interpUp\_ge\_linear}, \code{convexClosure\_step\_spec}, \code{glue\_val\_of\_int}, \code{glue\_slope\_of\_int}, \code{intGrid\_to\_validConvexGrid}, \code{tp\_tail\_2197\_bound}, \code{xiang\_theta\_int\_sound}, \code{multLpNat\_spec}, \code{xiang\_theta\_mass\_int\_sound}, \code{c3\_mass\_step\_int\_sound}, and \code{mod9\_unit\_orbit\_reduction}.
+  \item \code{Main.lean}: all v$1.1$ forced-moduli and dichotomy theorems, plus \code{theorem\_11\_or\_27\_mem\_of\_min\_nine}, \code{theorem\_11\_or\_945\_dvd\_lcm\_of\_min\_nine}, \code{theorem\_11\_or\_13\_or\_19/23/63\_mem\_of\_min\_nine}, \code{theorem\_uncond\_dichotomy\_11\_13\_v2}, \code{theorem\_uncond\_lcm\_3465\_12285\_35102025}, \code{theorem\_21\_or\_17\_or\_49\_mem\_of\_min\_nine}, \code{theorem\_21\_or\_19\_or\_49\_mem\_of\_min\_nine}, \code{theorem\_21\_or\_19\_or\_63\_mem\_of\_min\_nine}, \code{theorem\_21\_or\_17\_or\_23\_mem\_of\_min\_nine}, \code{theorem\_21\_or\_19\_or\_23\_mem\_of\_min\_nine}, \code{theorem\_branch\_b\_63\_or\_1527701175}, \code{theorem\_branch\_b\_v2\_lcm}, updated \code{theorem\_m9\_upper\_bound}, \code{example\_end\_to\_end\_r2\_reduction}, and \code{example\_sharpened\_r2\_step\_check}.
+\end{itemize}
+}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+Layer & What Is Verified & Mechanism / Tool & Remaining Trust \\
+\midrule
+Layer 1: Formal kernel & Analytical inequalities, 2D ICX, convex-grid operator, mass-conservation discount, fixed-point soundness (\code{FixedPointCore} proved in \code{FixedPointSoundness}), mod-$9$ unit symmetry, all dichotomy/divisibility logic & Lean~4 \code{v4.37.1} / Mathlib4; 116/116 decls (1 zero-axiom, 115 on \code{[propext, Classical.choice, Quot.sound]}) & Lean~4 kernel only \\
+Layer 2: Finite DP certs & All $35$ \code{.cert} files ($p_{\max} \le 350\text{k}$), outward rounding, monotonicity, convexity, boundary glue, \mbox{\code{diff == 0}} & \textbf{4 engines}: C++ \code{-O3 -DNDEBUG} (35/35), \code{verify\_r2\_exact.py} (35/35), \code{audit\_cert\_minimal.py} (11 repr.), Lean~4 \code{VerifyCert.lean} (35/35) & GCC, CPython, Lean~4 runtime, human inspection of \code{audit\_cert\_minimal.py} \\
+Layer 3: Analytic tail & $p_n > 13n$ for $n > \pi(10^7) = 664{,}579$ (base check $p_N = 9{,}999{,}991 > 13N$ in Lean kernel) & Classical theorem of Rosser (1939)~\cite{Rosser1939} + Lean tail-telescoping lemmas & Rosser (1939) \\
+Layer 4: Controls \& barriers & \code{NC1\_m9\_30k} and \code{NC2\_m7\_15out} strictly $>1$; even coverings ($\min\mathcal{D}=20,4$) $\gg 1$; disclosed near-miss barriers & Same zero-float pipeline & None (transparency check) \\
+\bottomrule
+\end{tabular}
+\caption{Explicit verification and trust-boundary matrix for the \code{release\_minmod9\_v2.1} artifact.}
+\label{tab:trust}
+\end{table}
+
+{\sloppy\textbf{What is \emph{not} inside the Lean~4 kernel.} The backward DP certificate runs ($p_{\max} \le 350{,}000$) are parameterized as the explicit predicate \code{R2CertReduction} in \code{Main.lean} (with non-vacuity verified by \code{example\_end\_to\_end\_r2\_reduction} and \code{example\_sharpened\_r2\_step\_check}) and verified externally by the four independent zero-float checkers in Table~\ref{tab:trust}. The fourth engine (\code{VerifyCert.lean}, compiled via \code{lake build verify\_cert} in ${\sim}13\text{s}$ with zero Mathlib runtime dependency) executes the \emph{exact same} \code{Nat} primitives in \code{FixedPointCore.lean} that \code{FixedPointSoundness.lean} proves sound.\par}
+
+\section{Discussion: Barriers and Path Toward Closing \texorpdfstring{$\min \mathcal{D} = 9$}{min D = 9}}
+
+The mass-conservation discount $\max(0, 1 - V_{t+1}(1))$ shifts the entire feasible frontier sharply downward:
+\begin{enumerate}
+  \item \textbf{Unconditional structure:} Any odd distinct covering with $\min \mathcal{D} = 9$ satisfies $11 \in \mathcal{D} \lor 27 \in \mathcal{D}$ (hence $11 \in \mathcal{D} \lor 945 \mid \lcm(\mathcal{D})$) and $11 \in \mathcal{D} \lor 13 \in \mathcal{D} \lor \{17, 19, 21, 23, 25, 27, 35, 45, 63\} \subseteq \mathcal{D}$, forcing $3{,}465 \mid \lcm(\mathcal{D}) \lor 12{,}285 \mid \lcm(\mathcal{D}) \lor 35{,}102{,}025 \mid \lcm(\mathcal{D})$.
+  \item \textbf{Branch~B ($21 \notin \mathcal{D}$):} Every hypothetical counterexample here must simultaneously satisfy $675{,}675 \mid \lcm(\mathcal{D})$, have minimum $\lcm(\mathcal{D})$ at least $218{,}243{,}025$ (splitting into $218{,}243{,}025$, $1{,}849{,}322{,}475$, or $2{,}066{,}889{,}825$), and satisfy $63 \in \mathcal{D} \lor 1{,}527{,}701{,}175 \mid \lcm(\mathcal{D})$.
+  \item \textbf{Branch~A ($21 \in \mathcal{D}$, $15 \in \mathcal{D}$):} With $9, 15, 21 \in \mathcal{D}$ fixed, coupling $21 \in \mathcal{D}$ directly into a multi-branch mod-$9$ operator targets the remaining gap ($1.065988$ vs.\ $1.000$).
+\end{enumerate}
+
+\textbf{Disclosed negative results and near-miss barriers.} The following candidate exclusions remained slightly above $1$ on at least one subcase and are \emph{not} claimed as theorems: \code{T\_11\_13\_29} ($1.002234$ at $p_{\max} = 350\text{k}$), \code{T\_11\_13\_49} ($1.005049$ with $d_7=4/21$ and $1.011135$ with $d_7=4/147$ at $100\text{k}$), \code{T\_27\_13b\_r1} ($1.006788$ at $350\text{k}$), \code{T\_27\_45} (Case~a $0.997762 < 1$, Case~b $1.010183 \ge 1$ at $100\text{k}$), and \code{T\_27\_25} (Case~a $0.997533 < 1$ at $100\text{k}$, Case~b $1.006877 \ge 1$ at $250\text{k}$). Moreover, eliminating Branch~B ($21 \notin \mathcal{D}$) completely without splitting on $17, 19$ still encounters a single-branch barrier because optimal non-uniform mod-$9$/mod-$27$ branch weights cannot beat the single-branch $3$-adic bound $\E[M_3] = 1.6000$ when $27 \in \mathcal{D}$. Closing Branch~B outright will likely require coupling $27 \in \mathcal{D}$ jointly with $p = 5, 7, 11$ in a multi-variable distortion framework.
+
+\section{AI Assistance, Provenance, and Independent Verification}
+
+AI coding and proof assistants were used in exploring candidate bounds, catching and resolving the anti-correlation hazard in Remark~\ref{rem:anticorr}, drafting and hardening the C++, Python, and Lean~4 verifiers, formalizing proofs in Lean~4, and editing this manuscript. \emph{No mathematical claim depends on trusting any AI system or the authors:} the companion offline archive (\code{release\_minmod9\_v2.1.tar.gz}, dual-licensed MIT / CC~BY~4.0 with \code{CITATION.cff}) provides a SHA-256 manifest, a 15-minute referee checklist (\code{AUDIT\_CHECKLIST.md}), the Lean~4 source (\code{lean\_minmod9/}, $116/116$ standard-axiom declarations plus standalone \code{VerifyCert.lean}), all $35$ exact certificates (\code{certs\_r2/}), and four independent zero-float implementations that can be compiled, inspected, and executed offline with \code{reproduce\_all.sh} and \code{lake build verify\_cert}.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{BBMST2022} P.~Balister, B.~Bollob\'as, R.~Morris, J.~Sahasrabudhe, and M.~Tiba, \emph{On the Erd\H{o}s covering problem: the density of the uncovered set}, Invent.~Math.~\textbf{228} (2022), no.~1, 377--414, \code{doi:10.1007/s00222-021-01087-5}.
+\bibitem{DaiLiLiYi2026} X.~Dai, H.~Li, J.~Li, and S.~Yi, \emph{On the moduli of distinct covering systems}, preprint, \code{arXiv:2611.15110} (November 2026).
+\bibitem{Fang2026} C.~Fang, \emph{The least common multiple of an odd distinct covering exceeds $10^{15}$}, Hexagon \code{2612.01077v1} (December 2026).
+\bibitem{Gokalp2026} Gokalp, preprint \code{aiXiv:2611.03226} (November 2026), as cited in~\cite{Xiang2026}.
+\bibitem{MianSiddique2026} I.~Mian and S.~Siddique, \emph{Kernel-Checked Exclusions for the Erd\H{o}s--Selfridge Odd Covering Problem: Any Odd Covering of $\Z$ Has lcm Exceeding $10000$}, preprint, \code{arXiv:2607.25628} (July 2026).
+\bibitem{Rosser1939} J.~B.~Rosser, \emph{The $n$-th prime is greater than $n \log n$}, Proc.~London Math.~Soc.~(2)~\textbf{45} (1939), 21--44.
+\bibitem{Schroeder2026} M.~Schroeder, \emph{Nine prime divisors in odd distinct covering systems}, version~1.0.1, Zenodo (September 2026), \code{doi:10.5281/zenodo.22759614}.
+\bibitem{Xiang2026} C.~Xiang, \emph{A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erd\H{o}s--Selfridge Odd Covering Conjecture}, Hexagon \code{2612.01061v1} (December 2026), \code{doi:10.5281/zenodo.24947810} (mirrored at \code{aiXiv:2612.02565}).
+\end{thebibliography}
+}
+
+\end{document}
